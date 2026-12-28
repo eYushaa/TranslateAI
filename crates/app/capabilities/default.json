@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Yalnızca uygulamanın kendi pencereleri; dosya, kabuk veya ağ erişimi verilmez.",
+  "windows": ["*"],
+  "permissions": ["core:event:default", "core:window:allow-start-dragging", "core:window:allow-internal-toggle-maximize"]
+}

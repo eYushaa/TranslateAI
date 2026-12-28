@@ -1,0 +1,43 @@
+[package]
+name = "translateai"
+description = "Windows için sistem geneli çeviri, OCR ve dikte uygulaması"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "TranslateAI"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+translateai-proto.workspace = true
+tauri = { version = "2", features = ["tray-icon", "image-ico", "image-png"] }
+tauri-plugin-single-instance = "2"
+ureq = { version = "3", default-features = false, features = ["native-tls", "json", "gzip"] }
+regex = "1"
+sha2 = "0.10"
+base64 = "0.22"
+png = "0.17"
+cpal = "0.18"
+unicode-normalization = "0.1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+windows = { version = "0.62", features = [
+  "Foundation", "Foundation_Collections", "Globalization", "Graphics_Imaging", "Media_Ocr", "Storage_Streams",
+  "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Security", "Win32_Security_Credentials", "Win32_Security_Cryptography",
+  "Win32_System_Com", "Win32_System_DataExchange", "Win32_System_LibraryLoader", "Win32_System_Memory",
+  "Win32_System_Registry", "Win32_System_Threading", "Win32_System_Variant", "Win32_UI_Accessibility",
+  "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_System_Ole",
+] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[features]
+default = ["custom-protocol"]
+# Arayüz dosyaları yürütülebilir dosyaya gömülür (tauri-cli olmadan da doğru derlenir).
+custom-protocol = ["tauri/custom-protocol"]

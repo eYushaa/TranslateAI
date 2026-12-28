@@ -1,0 +1,15 @@
+[package]
+name = "translateai-asr"
+description = "Yerel Whisper (whisper.cpp) konuşma tanıma motoru süreci"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["vulkan"]
+vulkan = ["whisper-rs/vulkan"]
+
+[dependencies]
+serde_json.workspace = true
+translateai-proto.workspace = true
+whisper-rs = { version = "0.16", default-features = false }

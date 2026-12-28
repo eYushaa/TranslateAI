@@ -40,3 +40,10 @@ history.jsonl
 models/*.gguf
 models/**/*.gguf
 !models/.gitkeep
+
+# Rust
+/target/
+/crates/app/gen/
+
+# Açık kaynakta yer almayan parçalar
+/crates/app/private/

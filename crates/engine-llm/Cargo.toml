@@ -1,0 +1,18 @@
+[package]
+name = "translateai-llm"
+description = "Yerel GGUF (llama.cpp) çeviri motoru süreci"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["vulkan"]
+vulkan = ["llama-cpp-2/vulkan"]
+
+[dependencies]
+serde_json.workspace = true
+translateai-proto.workspace = true
+# "common": taslaklı (MTP) üretim yardımcıları, "mtmd": görüntü okuma
+llama-cpp-2 = { version = "0.1.161", default-features = false, features = ["common", "mtmd"] }
+minijinja = { version = "2", features = ["builtins", "json", "macros"] }
+minijinja-contrib = { version = "2", features = ["pycompat"] }
